@@ -1,71 +1,98 @@
+<div align="center">
+
 # 📚 Smart Reading API
 
-> **Transforming the way you track and analyze your reading habits.**
+> **Transforme a maneira como você rastreia e analisa seus hábitos de leitura.**
 
-![Status](https://img.shields.io/badge/Status-Active-success)
+![Status](https://img.shields.io/badge/Status-Ativo-success)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.95%2B-green)
 ![Prisma](https://img.shields.io/badge/Prisma-ORM-blueviolet)
+![Docker](https://img.shields.io/badge/Docker-Ready-blue)
 
-Welcome to the **Smart Reading API**! This robust backend powers intelligent reading tracking, providing analytics, session management, and book organization. Built with modern technologies for speed and reliability.
+[Funcionalidades](#-funcionalidades) • [Tecnologias](#-tecnologias) • [Instalação](#-instalação) • [Como Usar](#-como-usar) • [Estrutura](#-estrutura-do-projeto)
 
----
-
-## 🚀 Features
-
--   **User Authentication**: Secure JWT-based signup and login.
--   **Book Management**: Organize your library with detailed book tracking (Status: PLAN_TO_READ, READING, COMPLETED).
--   **Smart Sessions**: log reading sessions with precise duration and page tracking.
--   **Analytics**: Get insights into your reading streak, average speed, and total consumption.
--   **Docker Ready**: Containerized for easy deployment anywhere.
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## 🚀 Sobre o Projeto
 
--   **Framework**: [FastAPI](https://fastapi.tiangolo.com/) - High performance, easy to learn.
--   **Database**: SQLite (Dev) / PostgreSQL (Prod ready) with [Prisma Client Python](https://prisma-client-py.readthedocs.io/).
--   **Deployment**: Docker & Vercel configuration included.
+A **Smart Reading API** é uma solução backend robusta para gerenciamento inteligente de leituras. Projetada com arquitetura moderna, ela oferece rastreamento detalhado de sessões, análise de métricas de leitura e organização de biblioteca pessoal.
+
+Seja você um leitor ávido querendo otimizar seu tempo ou um desenvolvedor buscando uma referência de API bem estruturada, este projeto é para você.
 
 ---
 
-## ⚡ Quick Start
+## ✨ Funcionalidades
 
-### Prerequisites
+-   🔒 **Autenticação Segura**: Login e Registro de usuários com JWT (JSON Web Tokens) e hash de senhas via Bcrypt.
+-   📚 **Gestão de Acervo**: Crie, liste e organize seus livros com status personalizados (Planejando Ler, Lendo, Concluído).
+-   ⏱️ **Sessões Inteligentes**: Cronometre suas leituras e registre o progresso de páginas com precisão.
+-   📊 **Análise de Métricas**: Insights automáticos sobre sequência de dias lendo (streak), velocidade média e volume total lido.
+-   🐳 **Docker Ready**: Containerização completa para deploy fácil em qualquer ambiente.
+
+---
+
+## 🛠️ Tecnologias
+
+Este projeto foi construído utilizando as melhores práticas e ferramentas do mercado:
+
+-   **Linguagem**: [Python 3.10+](https://www.python.org/)
+-   **Framework Web**: [FastAPI](https://fastapi.tiangolo.com/) - Alta performance e fácil documentação.
+-   **ORM**: [Prisma Client Python](https://prisma-client-py.readthedocs.io/) - Type-safe e intuitivo.
+-   **Banco de Dados**: SQLite (Dev) / PostgreSQL (Prod).
+-   **DevOps**: Docker & Docker Compose.
+
+---
+
+## ⚡ Instalação
+
+### Pré-requisitos
 
 -   Python 3.10+
 -   Pip
+-   Git
 
-### 1. Clone & Install
+### 1. Clone o Repositório
 
 ```bash
 git clone https://github.com/joao-ryan/smart-reading-api.git
 cd smart-reading-api
+```
+
+### 2. Instale as Dependências
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 2. Setup Database
+### 3. Configure o Banco de Dados
 
-Initialize the Prisma client and database:
+Inicialize o cliente Prisma e o banco de dados SQLite:
 
 ```bash
 prisma generate
 prisma db push
 ```
 
-### 3. Run Locally
+---
+
+## 📖 Como Usar
+
+### Rodando Localmente
+
+Inicie o servidor de desenvolvimento:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Visit `http://localhost:8000/docs` for the interactive API documentation! 📖
+Acesse a documentação interativa em: `http://localhost:8000/docs`
 
----
+### Rodando com Docker 🐳
 
-## 🐳 Docker Support
-
-Run the entire stack with a single command:
+Suba todo o ambiente com um único comando:
 
 ```bash
 docker-compose up --build
@@ -73,23 +100,23 @@ docker-compose up --build
 
 ---
 
-## 📂 Project Structure
+## 📂 Estrutura do Projeto
 
 ```
 smart-reading-api/
 ├── app/
-│   ├── core/       # Config & Security
-│   ├── routes/     # API Endpoints
-│   ├── schemas/    # Pydantic Models
-│   ├── database/   # Prisma Client
-│   └── main.py     # App Entry Point
-├── prisma/         # Database Schema
-├── Dockerfile
-└── vercel.json
+│   ├── core/       # Configurações & Segurança
+│   ├── routes/     # Rotas da API (Endpoints)
+│   ├── schemas/    # Modelos Pydantic (Validação)
+│   ├── database/   # Cliente Prisma
+│   └── main.py     # Ponto de Entrada da Aplicação
+├── prisma/         # Schema do Banco de Dados
+├── Dockerfile      # Configuração da Imagem Docker
+└── vercel.json     # Configuração de Deploy Serverless
 ```
 
 ---
 
-## 📄 License
+## 📄 Licença
 
-This project is open source. Happy Reading! 🐛📖
+Este projeto é open source. Feito com 💙 por [João Ryan](https://github.com/joao-ryan). Boa Leitura! 🐛📖
