@@ -1,0 +1,55 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.db"
+}
+
+generator client {
+  provider             = "prisma-client-py"
+  interface            = "asyncio"
+  recursive_type_depth = 5
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  books     Book[]
+}
+
+model Book {
+  id            String           @id @default(cuid())
+  title         String
+  author        String
+  totalPages    Int
+  coverUrl      String?
+  status        String           @default("PLAN_TO_READ") // PLAN_TO_READ, READING, COMPLETED
+  userId        String
+  user          User             @relation(fields: [userId], references: [id])
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  readings      ReadingSession[]
+  questions     Question[]
+}
+
+model ReadingSession {
+  id              String   @id @default(cuid())
+  bookId          String
+  book            Book     @relation(fields: [bookId], references: [id])
+  startTime       DateTime @default(now())
+  endTime         DateTime?
+  pagesRead       Int      @default(0)
+  durationSeconds Int      @default(0)
+}
+
+model Question {
+  id            String @id @default(cuid())
+  bookId        String
+  book          Book   @relation(fields: [bookId], references: [id])
+  text          String
+  options       String // Stored as JSON string
+  correctAnswer String
+  createdAt     DateTime @default(now())
+}

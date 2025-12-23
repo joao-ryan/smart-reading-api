@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+prisma
+pydantic[email]
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+# For better performance
+uvloop; sys_platform != 'win32'
+httptools; sys_platform != 'win32'
